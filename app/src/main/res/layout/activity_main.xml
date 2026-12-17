@@ -1,66 +1,219 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:background="#0F172A"
     android:padding="16dp">
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="FocusLock Study Blocker"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="12dp"/>
-
-    <Button
-        android:id="@+id/btnEnablePermission"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="1. Enable Blocker Permission (Settings)" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:layout_marginTop="12dp">
+        android:gravity="center_vertical"
+        android:layout_marginBottom="12dp">
 
-        <EditText
-            android:id="@+id/etMinutes"
+        <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:hint="Study Minutes (e.g. 25)"
-            android:inputType="number" />
+            android:text="FocusLock"
+            android:textColor="#F8FAFC"
+            android:textSize="24sp"
+            android:textStyle="bold" />
 
-        <Button
-            android:id="@+id/btnStartFocus"
+        <TextView
+            android:id="@+id/tvStreak"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Start Focus" />
+            android:text="0 Sessions"
+            android:textColor="#FBBF24"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:background="#1E293B"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp" />
     </LinearLayout>
 
-    <TextView
-        android:id="@+id/tvTimerStatus"
+    <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Status: Idle"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:layout_marginTop="8dp"
-        android:layout_marginBottom="12dp"/>
+        app:cardCornerRadius="20dp"
+        app:cardBackgroundColor="#1E293B"
+        app:strokeWidth="1dp"
+        app:strokeColor="#334155"
+        android:layout_marginBottom="12dp">
 
-    <TextView
-        android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="18dp">
+
+            <TextView
+                android:id="@+id/tvTimer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="25:00"
+                android:textColor="#38BDF8"
+                android:textSize="52sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="12dp">
+
+                <Button
+                    android:id="@+id/btnPomodoro"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="38dp"
+                    android:text="25m"
+                    android:layout_marginEnd="6dp" />
+
+                <Button
+                    android:id="@+id/btnDeepFocus"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="38dp"
+                    android:text="60m"
+                    android:layout_marginEnd="6dp" />
+
+                <Button
+                    android:id="@+id/btnQuickFocus"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="38dp"
+                    android:text="5m" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnStart"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:text="START"
+                    android:backgroundTint="#6366F1"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:layout_marginEnd="8dp" />
+
+                <Button
+                    android:id="@+id/btnStop"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:text="STOP"
+                    android:backgroundTint="#334155"
+                    android:textColor="#F8FAFC" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Select Apps to Block:"
-        android:textStyle="bold"
-        android:layout_marginBottom="8dp"/>
+        app:cardCornerRadius="16dp"
+        app:cardBackgroundColor="#1E293B"
+        android:layout_marginBottom="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="10dp">
+
+            <Switch
+                android:id="@+id/switchStrictMode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Strict Mode (Lock timer until finished)"
+                android:textColor="#F8FAFC"
+                android:textSize="14sp" />
+
+            <Switch
+                android:id="@+id/switchShortsBlocker"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Block Reels and YouTube Shorts"
+                android:textColor="#F8FAFC"
+                android:textSize="14sp"
+                android:checked="true" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="8dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Daily Limit per Blocked App (mins):"
+                    android:textColor="#CBD5E1"
+                    android:textSize="13sp" />
+
+                <EditText
+                    android:id="@+id/etDailyLimitMins"
+                    android:layout_width="72dp"
+                    android:layout_height="40dp"
+                    android:inputType="number"
+                    android:text="15"
+                    android:gravity="center"
+                    android:textColor="#F8FAFC"
+                    android:background="#0F172A" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="6dp">
+
+        <Button
+            android:id="@+id/btnAccessibility"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="0dp"
+            android:layout_height="36dp"
+            android:layout_weight="1"
+            android:text="Accessibility"
+            android:textColor="#38BDF8"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnUsageAccess"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="0dp"
+            android:layout_height="36dp"
+            android:layout_weight="1"
+            android:text="Usage Access"
+            android:textColor="#38BDF8"
+            android:textSize="12sp" />
+    </LinearLayout>
 
     <ListView
-        android:id="@+id/lvInstalledApps"
+        android:id="@+id/listApps"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_weight="1"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="4dp" />
 
 </LinearLayout>
